@@ -185,6 +185,7 @@ def show_menu():
     print("2. Display all tasks")
     print("3. Mark a task as completed")
     print("4. Remove a task")
+    print("5. Search tasks")
     print("0. Exit")
 
     return input("Choose an option: ").strip()
@@ -365,6 +366,27 @@ def remove_task(tasks):
 
     print("Task removed successfully!")
 
+def search_tasks(tasks):
+    """
+    Find tasks by a keyword in the title.
+
+    Args:
+        tasks (list): The current list of tasks.
+    """
+    keyword = input("Enter keyword: ").strip().lower()
+
+    if not keyword:
+        print("Keyword cannot be empty.")
+        return
+
+    results = []
+
+    for task in tasks:
+        if keyword in task["title"].lower():
+            results.append(task)
+
+    display_tasks(results)
+
 def main():
     """
     Run the main application workflow.
@@ -397,6 +419,9 @@ def main():
         elif choice == "4":
             remove_task(tasks)
 
+        elif choice == "5":
+            search_tasks(tasks)
+        
         elif choice == "0":
             show_goodbye_message()
             break
